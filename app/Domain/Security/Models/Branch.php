@@ -28,7 +28,7 @@ class Branch extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['code', 'parent_id', 'name', 'branch_type', 'is_active'];
+    protected $fillable = ['code', 'branch_numeric_code', 'parent_id', 'name', 'branch_type', 'is_active'];
 
     /**
      * @return array<string, string>

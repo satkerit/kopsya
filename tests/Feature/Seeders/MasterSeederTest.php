@@ -78,11 +78,11 @@ it('allocates the shu percentages to exactly one hundred percent', function (): 
     expect($total)->toBe('100.00');
 });
 
-it('seeds the six baseline roles with the super admin locked', function (): void {
-    expect(Role::query()->count())->toBe(6)
+it('seeds the seven baseline roles with the super admin locked', function (): void {
+    expect(Role::query()->count())->toBe(7)
         ->and(Role::query()->where('code', 'SUPER_ADMIN')->value('is_system_locked'))->toBeTrue()
-        ->and(Role::query()->where('code', 'TELLER')->firstOrFail()->permissions()->count())->toBe(5)
-        ->and(Permission::query()->count())->toBe(25);
+        ->and(Role::query()->where('code', 'SUPER_ADMIN')->firstOrFail()->permissions()->count())->toBe(Permission::query()->count())
+        ->and(Permission::query()->count())->toBe(39);
 });
 
 it('is idempotent across repeated seed runs', function (): void {
@@ -90,6 +90,6 @@ it('is idempotent across repeated seed runs', function (): void {
 
     expect(CoaAccount::query()->count())->toBe(46)
         ->and(SystemParameter::query()->count())->toBe(42)
-        ->and(Role::query()->count())->toBe(6)
+        ->and(Role::query()->count())->toBe(7)
         ->and(Branch::query()->count())->toBe(2);
 });

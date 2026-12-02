@@ -34,6 +34,7 @@ final class ParameterAuditLogModal extends Component
         return SystemParameter::query()->findOrFail($this->parameterId);
     }
 
+    /** @return LengthAwarePaginator<int, ParameterAuditLog> */
     #[Computed]
     public function logs(): LengthAwarePaginator
     {

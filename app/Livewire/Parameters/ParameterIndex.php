@@ -16,6 +16,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -27,6 +28,7 @@ use Livewire\WithPagination;
  * maker-checker queue, and the audit-trail modal. All writes are delegated to
  * ParameterApprovalService (AGENTS.md §4).
  */
+#[Layout('layouts.app')]
 #[Title('Parameter Sistem')]
 final class ParameterIndex extends Component
 {
@@ -76,6 +78,7 @@ final class ParameterIndex extends Component
             ->get(['id', 'code', 'name']);
     }
 
+    /** @return LengthAwarePaginator<int, SystemParameter> */
     #[Computed]
     public function parameters(): LengthAwarePaginator
     {
@@ -175,7 +178,7 @@ final class ParameterIndex extends Component
             app(ParameterApprovalService::class)->approve(
                 $this->confirmingRequestId,
                 (int) auth()->id(),
-                (string) request()->ip(),
+                (string) (request()->ip() ?? '127.0.0.1'),
             );
 
             session()->flash('parameter-status', 'Perubahan parameter disetujui dan langsung berlaku.');
@@ -184,6 +187,25 @@ final class ParameterIndex extends Component
         }
 
         $this->confirmingRequestId = null;
+    }
+
+    /**
+     * Dipanggil dari dialog konfirmasi SweetAlert.
+     */
+    public function approveRequest(int $requestId): void
+    {
+        $this->confirmingRequestId = $requestId;
+        $this->approve();
+    }
+
+    /**
+     * Penolakan dari dialog SweetAlert yang meminta alasan.
+     */
+    public function rejectRequest(int $requestId, string $reason): void
+    {
+        $this->rejectingRequestId = $requestId;
+        $this->rejectionReason = $reason;
+        $this->reject();
     }
 
     public function startReject(int $requestId): void

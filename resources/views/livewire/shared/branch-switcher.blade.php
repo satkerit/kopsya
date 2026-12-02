@@ -1,10 +1,14 @@
 {{-- TASK-201: active-branch picker. Reads only what the service exposes. --}}
-<div class="flex items-center gap-3">
-    <label for="active-branch" class="text-sm font-medium text-slate-700">Cabang aktif</label>
+<div class="flex items-center gap-2">
+    <label for="active-branch" class="sr-only">Cabang aktif</label>
+
+    <span class="hidden text-ink-soft sm:inline-flex" aria-hidden="true">
+        <x-ui.icon name="branch" class="h-4 w-4" />
+    </span>
 
     <select
         id="active-branch"
-        class="rounded-md border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-sm text-slate-900 focus:border-slate-500 focus:outline-none"
+        class="max-w-[14rem] truncate rounded-md border border-hairline bg-surface py-1.5 pl-2.5 pr-8 text-sm text-ink focus:border-accent"
         wire:change="switchTo((int) $event.target.value)"
     >
         @forelse ($branches as $branch)

@@ -18,12 +18,12 @@ class BranchSeeder extends Seeder
     {
         Branch::query()->updateOrCreate(
             ['code' => '000'],
-            ['name' => 'Kantor Pusat', 'branch_type' => BranchType::HEAD_OFFICE, 'parent_id' => null, 'is_active' => true],
+            ['branch_numeric_code' => '000', 'name' => 'Kantor Pusat', 'branch_type' => BranchType::HEAD_OFFICE, 'parent_id' => null, 'is_active' => true],
         );
 
         Branch::query()->updateOrCreate(
             ['code' => '001'],
-            ['name' => 'Kantor Cabang Utama', 'branch_type' => BranchType::BRANCH, 'parent_id' => null, 'is_active' => true],
+            ['branch_numeric_code' => '001', 'name' => 'Kantor Cabang Utama', 'branch_type' => BranchType::BRANCH, 'parent_id' => null, 'is_active' => true],
         );
     }
 }

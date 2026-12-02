@@ -57,6 +57,11 @@ final class JournalRepository
             ->first();
     }
 
+    public function findHeaderById(int $id): ?object
+    {
+        return $this->headers()->where('id', $id)->first();
+    }
+
     /**
      * @return Collection<int, \stdClass>
      */

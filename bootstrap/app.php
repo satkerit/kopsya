@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Domain\Accounting\Exceptions\ClosedPeriodException;
+use App\Domain\Accounting\Exceptions\InvalidCoaAccountException;
+use App\Domain\Accounting\Exceptions\UnbalancedJournalException;
 use App\Http\Middleware\CheckBranchPermission;
 use App\Http\Middleware\EnforceSessionIdleTimeout;
 use App\Http\Middleware\EnsureActiveBranchSelected;
@@ -27,4 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->render(function (ClosedPeriodException|UnbalancedJournalException|InvalidCoaAccountException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json(['message' => $e->getMessage(), 'context' => $e->context()], 422);
+            }
+        });
     })->create();

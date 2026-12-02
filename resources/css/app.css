@@ -2,8 +2,218 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+
+    /* Netral */
+    --color-ink: #0b1f1a;
+    --color-ink-soft: #33463f;
+    --color-paper: #faf8f3;
+    --color-ivory: #faf8f3;
+    --color-surface: #ffffff;
+    --color-hairline: #e7e1d6;
+
+    /* Merek */
+    --color-forest: #0a3d31;
+    --color-accent: #0f5c49;
+    --color-accent-hover: #0a3d31;
+    --color-accent-soft: #e8f1ed;
+    --color-gold: #b08d57;
+    --color-gold-soft: #f3ece0;
+
+    /* Semantik akuntansi & status */
+    --color-debit: #8a4b1e;
+    --color-kredit: #1d4e7a;
+    --color-success: #157f5f;
+    --color-warning: #8a6a2f;
+    --color-danger: #a12a2a;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    /* Judul memakai serif display agar konsisten di seluruh aplikasi. */
+    h1 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+    }
+
+    /* Satu indikator fokus global, terlihat di latar terang maupun gelap. */
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']),
+    [role='switch']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled {
+        cursor: not-allowed;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .modal-panel {
+        animation: modal-in 160ms ease-out;
+    }
+
+    @keyframes modal-in {
+        from {
+            opacity: 0;
+            transform: translateY(4px) scale(0.99);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    a[href]::after {
+        content: '';
+    }
+}
+
+@layer components {
+    /* Dialog konfirmasi SweetAlert2 — diselaraskan dengan palet Kopsya. */
+    .kopsya-swal {
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 24px 60px -24px rgb(11 31 26 / 0.35);
+        font-family: var(--font-sans);
+    }
+
+    .kopsya-swal__title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+    }
+
+    .kopsya-swal__text {
+        color: var(--color-ink-soft);
+        font-size: 0.875rem;
+        line-height: 1.55;
+    }
+
+    .kopsya-swal .swal2-icon {
+        margin-top: 0.25rem;
+    }
+
+    .kopsya-swal__confirm,
+    .kopsya-swal__cancel {
+        border-radius: var(--radius-md);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.55rem 0.9rem;
+        transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .kopsya-swal__cancel {
+        border: 1px solid var(--color-hairline);
+        background: var(--color-surface);
+        color: var(--color-ink);
+    }
+
+    .kopsya-swal__cancel:hover {
+        background: var(--color-ivory);
+    }
+
+    .kopsya-swal__toast {
+        border: 1px solid var(--color-hairline);
+        border-radius: var(--radius-md);
+        font-size: 0.8125rem;
+        box-shadow: 0 12px 32px -16px rgb(11 31 26 / 0.3);
+    }
+
+    /* Bilah aksi massal muncul halus tanpa menggeser tata letak tabel. */
+    .bulk-bar {
+        animation: bulk-bar-in 180ms ease-out;
+    }
+
+    @keyframes bulk-bar-in {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Baris terpilih diberi penanda lembut agar mudah dipindai mata. */
+    .bulk-row-selected {
+        background-color: color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+    }
+
+    /* Kotak centang tabel: ukuran sentuh layak, tetap rapi di layar sempit. */
+    .table-check {
+        height: 1rem;
+        width: 1rem;
+        border-radius: 4px;
+        border: 1px solid var(--color-hairline);
+        accent-color: var(--color-accent);
+        vertical-align: middle;
+    }
 }

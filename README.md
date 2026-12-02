@@ -77,12 +77,12 @@ EOD/EOM/EOY dengan period lock, ADB, dan *cash basis revenue*.
 ```text
 Phase 0  Fondasi & tooling           ▰▰▰▰▰▰▰▰▰▰  tersedia
 Phase 1  Skema PostgreSQL & trigger  ▰▰▰▰▰▰▰▰▰▰  tersedia
-Phase 2  RBAC, parameter, audit log  ▰▰▰▰▰▰▰▰▱▱  backend selesai, UI berjalan
-Phase 3  Journal engine & buku besar ▰▰▰▰▱▱▱▱▱▱  repository siap
-Phase 4  Keanggotaan & simpanan      ▱▱▱▱▱▱▱▱▱▱  belum dimulai
-Phase 5  Pembiayaan syariah          ▱▱▱▱▱▱▱▱▱▱  belum dimulai
-Phase 6  Closing, bagi hasil, SHU    ▱▱▱▱▱▱▱▱▱▱  belum dimulai
-Phase 7  Compliance & load testing   ▱▱▱▱▱▱▱▱▱▱  belum dimulai
+Phase 2  RBAC, parameter, audit log  ▰▰▰▰▰▰▰▰▰▰  tersedia
+Phase 3  Journal engine & buku besar ▰▰▰▰▰▰▰▰▰▰  tersedia
+Phase 4  Keanggotaan & simpanan      ▰▰▰▰▰▰▰▰▰▰  tersedia
+Phase 5  Pembiayaan syariah          ▰▰▰▰▰▰▰▰▰▰  tersedia
+Phase 6  Closing, bagi hasil, SHU    ▰▰▰▰▰▰▰▰▰▰  tersedia
+Phase 7  Compliance & load testing   ▰▰▰▰▰▰▰▱▱▱  suite hijau, benchmark pending
 ```
 
 <details>
@@ -100,9 +100,13 @@ Phase 7  Compliance & load testing   ▱▱▱▱▱▱▱▱▱▱  belum dimul
 | Maker-Checker | `ParameterApprovalService` (validasi total SHU `100.00`, row lock, audit log) |
 | Keamanan | `ScopeAwareRbacService` + middleware `branch.selected`, `branch.permission`, `session.idle` |
 | Moneter | Helper `Money` berbasis `bcmath`, pembulatan `HALF_UP` skala 2 |
+| Simpanan | `SavingTransactionService` (row lock, idempotency) + `InterBranchSavingService` (RAK 4 kaki) |
+| Pembiayaan | `ShariaRuleEngine` per akad, angsuran/*muqassah*/*ta'zir*, policy maker-checker + limit |
+| Closing | `ClosingPipelineService`, `ProfitDistributionService`, `CkpnProvisionService`, `ShuDistributionService` |
+| Laporan | 8 generator PSAK 401 (neraca per cabang & konsolidasi, laba rugi, arus kas, dana zakat/kebajikan) |
 | Data awal | 46 akun COA, 7 grup / 42 parameter, 6 role, 2 cabang |
-| UI | Komponen Livewire modul parameter dan pemilih cabang |
-| Test | Suite Pest: skema, immutability jurnal, parameter, RBAC, seeder, presisi moneter |
+| UI | Livewire: parameter, teller, jurnal/reversal, pembiayaan, laporan, dashboard |
+| Test | Suite Pest: skema, immutability, parameter, RBAC, simpanan, pembiayaan, closing, laporan, concurrency |
 
 </details>
 

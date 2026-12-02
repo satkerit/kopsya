@@ -43,6 +43,12 @@ final class EnforceSessionIdleTimeout
 
     private function timeoutMinutes(): int
     {
-        return (int) $this->parameters->get('security.session_timeout_minutes');
+        try {
+            $minutes = (int) $this->parameters->get('security.session_timeout_minutes', 15);
+        } catch (\Throwable) {
+            $minutes = 15;
+        }
+
+        return max(1, $minutes);
     }
 }

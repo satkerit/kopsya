@@ -20,8 +20,11 @@ class BranchFactory extends Factory
      */
     public function definition(): array
     {
+        $numericCode = $this->faker->unique()->numerify('###');
+
         return [
-            'code' => $this->faker->unique()->numerify('BR-####'),
+            'code' => 'BR-'.$numericCode,
+            'branch_numeric_code' => $numericCode,
             'parent_id' => null,
             'name' => 'Kantor Cabang '.$this->faker->city(),
             'branch_type' => BranchType::BRANCH,
@@ -33,6 +36,7 @@ class BranchFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'code' => '000',
+            'branch_numeric_code' => '000',
             'name' => 'Kantor Pusat',
             'branch_type' => BranchType::HEAD_OFFICE,
             'parent_id' => null,
